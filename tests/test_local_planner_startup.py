@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.util import find_spec
 from io import StringIO

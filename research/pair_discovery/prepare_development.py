@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Seal normalized development exports for the EdgeLab discovery runner."""
 
 import argparse

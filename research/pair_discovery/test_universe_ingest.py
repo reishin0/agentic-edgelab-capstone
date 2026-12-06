@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import csv
 from hashlib import sha256
 from io import StringIO

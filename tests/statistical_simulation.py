@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Run the frozen BIC study in SIMULATION_PLAN.rst; no holdout is generated."""
 
 from collections import Counter

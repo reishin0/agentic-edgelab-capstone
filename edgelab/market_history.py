@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Freeze paired Alpaca daily closes for a single approved in-sample window."""
 
 import argparse

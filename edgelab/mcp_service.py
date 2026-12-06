@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Allowlisted MCP dispatch for planning records, adapted from MCP Gateway."""
 
 import argparse

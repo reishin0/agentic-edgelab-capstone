@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from contextlib import closing, redirect_stderr
 from datetime import date
 from hashlib import sha256

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Read-only projection of the pinned November 15 synthetic bootstrap study."""
 
 import csv

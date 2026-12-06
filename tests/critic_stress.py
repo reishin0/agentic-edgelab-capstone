@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Repeatable diagnostic, not a unit test or a calibrated power study."""
 
 from collections import Counter

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Read-only handoff for cases the local workflow cannot resolve."""
 
 from .contracts import fingerprint

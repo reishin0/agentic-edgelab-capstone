@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Loopback research dashboard with an optional Waitlist pair console."""
 
 import argparse

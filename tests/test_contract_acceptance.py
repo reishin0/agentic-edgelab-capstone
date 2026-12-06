@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Checkpoint 5.1 acceptance cases. Every subcase must pass."""
 
 from copy import deepcopy

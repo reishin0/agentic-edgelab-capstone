@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Project the pinned offline ETF entry-cost study for the local dashboard."""
 
 from decimal import Decimal

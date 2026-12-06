@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Convert the frozen September 2023 IWB filing and dated security master.
 
 Use the raw SEC primary_doc.xml (not rendered HTML) and a UTF-8 crosswalk CSV

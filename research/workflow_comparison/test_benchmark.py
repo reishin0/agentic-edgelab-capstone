@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Regression checks for paired cases, blinding, and qualification mechanics."""
 
 from collections import Counter

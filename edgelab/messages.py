@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Version 1 runtime-validated messages for the integrated EdgeLab workflow."""
 
 from dataclasses import dataclass

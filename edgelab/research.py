@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Controller-owned research service and durable, guarded statistical dispatch."""
 
 from collections.abc import Callable

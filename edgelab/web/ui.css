@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Reishin. All rights reserved. */
+
 :root { color-scheme: light; --ink: #182424; --muted: #526265; --line: #dce3e1; --paper: #f6f8f7; --teal: #06665c; --plum: #854575; --white: #fff;
   --shell-width: 1250px; --shell-gutter: 36px; }
 * { box-sizing: border-box; }

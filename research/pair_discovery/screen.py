@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Screen a frozen, development-only equity pair family using EdgeLab statistics."""
 
 import argparse

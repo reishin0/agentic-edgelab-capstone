@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Opt-in Checkpoints 1.1-4.1 integration entry point."""
 
 import argparse

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Small deterministic role fixtures, not LLM or CrewAI agents."""
 
 from dataclasses import asdict

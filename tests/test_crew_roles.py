@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Exercise the actual optional CrewAI framework with an offline model stub."""
 
 from importlib.util import find_spec

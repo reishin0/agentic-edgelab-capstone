@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from contextlib import redirect_stdout
 from datetime import date, timedelta
 from hashlib import sha256

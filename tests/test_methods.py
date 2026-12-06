@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import json
 import unittest
 from unittest.mock import Mock

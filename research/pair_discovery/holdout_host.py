@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Trusted local composition for an explicitly approved, custodian-sealed holdout."""
 
 from base64 import b64decode

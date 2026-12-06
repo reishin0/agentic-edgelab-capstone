@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Bind a one-use holdout run to verified approval and a frozen manifest.
 
 The host supplies the receipt verifier, environment verifier and input reader.

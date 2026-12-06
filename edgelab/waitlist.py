@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Build a local candidate waitlist from an official IWB holdings export."""
 
 import argparse

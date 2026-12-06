@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Use only deterministic fixture keys and synthetic sealed payloads."""
 
 from base64 import b64encode

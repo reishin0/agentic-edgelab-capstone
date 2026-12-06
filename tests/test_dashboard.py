@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from contextlib import closing
 from hashlib import sha256
 import json

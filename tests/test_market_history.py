@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from datetime import date, datetime, time, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory

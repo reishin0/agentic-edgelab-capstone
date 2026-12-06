@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import json
 from hashlib import sha256
 from http.client import HTTPConnection

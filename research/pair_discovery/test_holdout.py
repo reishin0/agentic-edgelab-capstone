@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Synthetic tests for exact, one-use EdgeLab holdout orchestration."""
 
 from copy import deepcopy

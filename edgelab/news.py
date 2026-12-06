@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Explicit, bounded news ingestion. The research graph never reads this cache."""
 
 import argparse
