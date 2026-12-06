@@ -9,7 +9,7 @@ Agentic EdgeLab is a local research assistant for quantitative analysts who need
 3. The **Critic** reviews evidence and flags conflicts. Gate rules and the controller determine whether the workflow continues, stops, requests revision or remains unresolved.
 4. The **Reporter** explains the recorded verdict from verified evidence. Optional CrewAI role tasks advise inside the workflow. The local MCP interface exposes public methods and the recorded planning trace.
 
-The tools use statsmodels for ADF and KPSS, bidirectional Engle–Granger tests and stability diagnostics. The project includes local method notes, optional LM Studio and OpenRouter model advice, and optional Pinecone retrieval. See [architecture](ARCHITECTURE.rst), [message contracts](CONTRACTS.rst) and [dashboard settings](DEPLOYMENT.rst).
+The tools use statsmodels for ADF and KPSS, bidirectional Engle–Granger tests and stability diagnostics. The project includes local method notes, optional LM Studio and OpenRouter model advice, and optional Pinecone retrieval. See [architecture](docs/ARCHITECTURE.rst), [message contracts](docs/CONTRACTS.rst) and [dashboard settings](docs/DEPLOYMENT.rst).
 
 The bundled [`mcp_gateway` integration](integrations/mcp_gateway/README.md) serves approved synthetic reports and supports authenticated approval, receipt reconciliation, and resume for synthetic draft saves. Scientific execution requires its own exact run and protocol approval in the EdgeLab CLI.
 
@@ -43,11 +43,11 @@ Start the isolated dashboard with `python -B -m edgelab.dashboard --demo` and op
 
 Select a saved run to see each role's recorded decisions on **Overview** and
 its approved A/B series and statistical results on **Evidence**. The optional
-[Cointegration Test console](INTEGRATION.rst#cointegration-test-console)
+[Cointegration Test console](docs/INTEGRATION.rst#cointegration-test-console)
 prepares a selected pair in a dedicated journal and requires the exact
 protocol approval before execution.
 
-See [deployment](DEPLOYMENT.rst) for test dependencies and telemetry settings. Run the core, discovery, and workflow-comparison suites from the repository root.
+See [deployment](docs/DEPLOYMENT.rst) for test dependencies and telemetry settings. Run the core, discovery, and workflow-comparison suites from the repository root.
 
 ```sh
 python -B -m unittest discover -s tests
@@ -77,13 +77,13 @@ Add `--no-model` to disable model advice. On the regular dashboard,
 **Settings** offers diagnostics for LM Studio, the OpenRouter catalog and
 Pinecone. Bundled notes are the default evidence source. Pinecone planning
 requires verified ADF, KPSS, and Engle–Granger records by exact ID. The
-dashboard reports semantic ranking separately. See [deployment](DEPLOYMENT.rst).
+dashboard reports semantic ranking separately. See [deployment](docs/DEPLOYMENT.rst).
 
 ## Evaluation
 
 | Study | Observed result |
 | --- | --- |
-| [Offline contracts](CONTRACTS.rst) | Tested authorization denials, blocking failures and evidence tampering against fixed regression criteria. |
+| [Offline contracts](docs/CONTRACTS.rst) | Tested authorization denials, blocking failures and evidence tampering against fixed regression criteria. |
 | [Matched-budget workflow comparison](research/workflow_comparison/REPORT.md) | Over 24 blinded cases, deterministic 100%, single agent 28.13% and CrewAI roles 30.21%. The observed 2.08 percentage-point gain over one agent fell below the 10-point threshold. The deterministic baseline had direct access to the encoded rules. |
 | [Independent stability validation](research/bootstrap_validation_20261114/REPORT.md) | 18,000 synthetic trials, each evaluated in three arms. The experimental bootstrap passed six stable-scenario gates and seven of twelve negative-scenario gates. EdgeLab retained CUSUM. [Aggregate results](research/bootstrap_validation_20261114/aggregate-results.json) |
 | [Point-in-time discovery](research/pair_discovery/DISCOVERY_PROTOCOL_DRAFT.md) | A development coverage check retained all 4,784 frozen pairs as unresolved because formation histories were incomplete. The market holdout is locked and untested. [Coverage summary](examples/development-coverage-summary.json) |

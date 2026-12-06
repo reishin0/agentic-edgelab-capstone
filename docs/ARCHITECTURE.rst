@@ -47,7 +47,7 @@ nodes without accessing prices. Current alternatives are deliberately
 narrower than the checkpoint example. MCP's stdio catalog and
 host-bound planning trace do not expose sample values or dispatch
 statistics. Optional CrewAI role tasks and LCEL method retrieval run
-under LangGraph. The `bundled mcp_gateway <integrations/mcp_gateway/README.md>`_
+under LangGraph. The `bundled mcp_gateway <../integrations/mcp_gateway/README.md>`_
 adds authenticated synthetic report reads and operator-approved draft saves
 in separate loopback profiles. Reconciliation and resume apply to its scope
 of draft operations and their backend receipts.
@@ -65,7 +65,7 @@ raw bars. Local CLI approval is not multi-user authentication. Durable
 reservation and result handling are implemented. Native graph checkpoints,
 authenticated escalation tickets, and an end-to-end matched-budget
 comparison remain open. The separate
-`advisory comparison <research/workflow_comparison/REPORT.md>`_ is complete.
+`advisory comparison <../research/workflow_comparison/REPORT.md>`_ is complete.
 
 Operating scope
 ---------------
