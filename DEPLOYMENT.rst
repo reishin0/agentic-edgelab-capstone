@@ -118,7 +118,7 @@ stub; they do not qualify the live service or measure model quality.
 Local commands
 --------------
 
-From the EdgeLab directory, use a fresh Python 3.12 virtual environment.
+From the EdgeLab directory, use a fresh virtual environment with Python 3.11 or later.
 Install the research, MCP and CrewAI extras there and keep telemetry disabled
 for the qualification process::
 

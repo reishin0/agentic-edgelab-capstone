@@ -15,7 +15,7 @@ The bundled [`mcp_gateway` integration](integrations/mcp_gateway/README.md) serv
 
 ## Run the synthetic example
 
-From the repository root, create a clean environment with Python 3.12. Use its Python interpreter for the commands below.
+From the repository root, create a clean environment with Python 3.11+ (tested on 3.12 and 3.13). Use its Python interpreter for the commands below.
 
 ```sh
 python -m venv .venv
