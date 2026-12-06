@@ -4,7 +4,7 @@
 
 **Agents propose. Statistics decide. Every verdict has a receipt.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/reishin0/agentic-edgelab-capstone/ci.yml?branch=main&label=CI)](https://github.com/reishin0/agentic-edgelab-capstone/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/reishin0/agentic-edgelab-capstone/ci.yml?branch=main&label=CI)](https://github.com/reishin0/agentic-edgelab-capstone/actions)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 [![License: proprietary](https://img.shields.io/badge/License-proprietary-555555)](LICENSE)
 [![Synthetic data only in the demo](https://img.shields.io/badge/demo%20data-synthetic%20only-2e7d32)](#quickstart-60-seconds)
