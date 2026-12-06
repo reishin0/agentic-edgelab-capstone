@@ -4,6 +4,7 @@
 
 from copy import deepcopy
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 from math import exp
 from pathlib import Path
@@ -12,6 +13,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from edgelab import stat_tools
 from edgelab.journal import Journal
@@ -113,6 +117,7 @@ def synthetic_plan(folder):
     return plan, source_path, report_path, artifacts
 
 
+@unittest.skipUnless(find_spec("statsmodels"), "The numerical holdout fixture requires the optional statsmodels dependency")
 class HoldoutRunnerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

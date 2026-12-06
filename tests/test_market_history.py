@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from edgelab.dashboard import run_view
 from edgelab.history import FrozenHistory
@@ -26,17 +26,23 @@ END = date(2025, 10, 31)
 SYMBOLS = ("SPY", "QQQ")
 KEYS = {"EDGELAB_NEWS_KEY": "fixture-key", "EDGELAB_NEWS_SECRET": "fixture-secret"}
 
+try:
+    NEW_YORK = ZoneInfo("America/New_York")
+except ZoneInfoNotFoundError:
+    NEW_YORK = None
+MISSING_NEW_YORK = "America/New_York requires system IANA time zone data or the optional tzdata package"
+
 
 def reply():
     dates = calendar_2025(START, END)
-    tz = ZoneInfo("America/New_York")
-    stamps = [datetime.combine(date.fromisoformat(day), time.min, tz).astimezone(timezone.utc).isoformat()
+    stamps = [datetime.combine(date.fromisoformat(day), time.min, NEW_YORK).astimezone(timezone.utc).isoformat()
               for day in dates]
     return {"bars": {symbol: [{"t": stamp, "c": 300 + i / (1 + j)} for i, stamp in enumerate(stamps)]
                      for j, symbol in enumerate(SYMBOLS)}, "next_page_token": None}
 
 
 class HistoricalIntakeTests(unittest.TestCase):
+    @unittest.skipUnless(NEW_YORK is not None, MISSING_NEW_YORK)
     def test_one_request_frozen_before_holdout_and_does_not_save_credentials(self):
         transport = Mock(return_value=reply())
         manifest, csv = freeze_pair(KEYS, SYMBOLS, START, END, feed="iex", transport=transport)
@@ -60,6 +66,7 @@ class HistoricalIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frozen SHA-256"):
                 store_history(root, manifest, csv)
 
+    @unittest.skipUnless(NEW_YORK is not None, MISSING_NEW_YORK)
     def test_missing_duplicate_extra_and_paginated_bars_are_not_admitted(self):
         for case in ("missing", "duplicate", "extra", "paginated"):
             with self.subTest(case=case):
@@ -76,6 +83,7 @@ class HistoricalIntakeTests(unittest.TestCase):
                 with self.assertRaises(ProviderError):
                     freeze_pair(KEYS, SYMBOLS, START, END, feed="iex", transport=Mock(return_value=packet))
 
+    @unittest.skipUnless(NEW_YORK is not None, MISSING_NEW_YORK)
     def test_report_and_explicit_local_chart_follow_approval_and_evidence(self):
         manifest, csv = freeze_pair(KEYS, SYMBOLS, START, END, feed="iex", transport=Mock(return_value=reply()))
         with TemporaryDirectory() as folder:

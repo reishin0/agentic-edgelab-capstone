@@ -1,11 +1,15 @@
 # Copyright (c) 2026 Reishin. All rights reserved.
 
+from importlib.util import find_spec
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from uuid import uuid4
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from research.pair_discovery import holdout, prepare_holdout, screen
 from research.pair_discovery.approval import HoldoutDenied, manifest_digest

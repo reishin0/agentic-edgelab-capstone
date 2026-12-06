@@ -2,11 +2,15 @@
 
 from math import exp
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 import unittest
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from research.pair_discovery import screen
 
@@ -58,6 +62,7 @@ def executable_fixture():
 
 
 class DiscoveryScreen(unittest.TestCase):
+    @unittest.skipUnless(find_spec("statsmodels"), "Development screening requires the optional statsmodels dependency")
     def test_fixed_family_counts_missing_formation_as_one(self):
         report = screen.screen_development({"classification": "synthetic-development"}, fixture(True))
         self.assertEqual(len(report["pairs"]), 3)
@@ -67,6 +72,7 @@ class DiscoveryScreen(unittest.TestCase):
         self.assertEqual(report["shortlist"], [])
         self.assertEqual(report["tradable_pairs"], [])
 
+    @unittest.skipUnless(find_spec("statsmodels"), "Development screening requires the optional statsmodels dependency")
     def test_rejects_incomplete_eligibility(self):
         case = fixture()
         del case["bars"]["A"][case["calendar"]["sessions"][0]]
@@ -74,6 +80,7 @@ class DiscoveryScreen(unittest.TestCase):
         self.assertEqual(report["verdict"], "unresolved")
         self.assertEqual(report["pairs"], [])
 
+    @unittest.skipUnless(find_spec("statsmodels"), "Development screening requires the optional statsmodels dependency")
     def test_frozen_hedge_runs_both_execution_arms(self):
         report = screen.screen_development({"classification": "synthetic-development"}, executable_fixture(),
                                            execution=screen.calibration_replay)
@@ -87,6 +94,7 @@ class DiscoveryScreen(unittest.TestCase):
             self.assertIsNotNone(data["max_drawdown"])
         self.assertEqual(report["tradable_pairs"], [])
 
+    @unittest.skipUnless(find_spec("statsmodels"), "Development screening requires the optional statsmodels dependency")
     def test_calibration_rejects_execution_drift_and_keeps_missing_record_unresolved(self):
         _, _, calibration = screen.development_sessions()
         stamp = calibration[0]

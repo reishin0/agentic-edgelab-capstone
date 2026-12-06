@@ -21,6 +21,10 @@ from edgelab.research import ResearchService
 
 @unittest.skipUnless(find_spec("crewai"), "Install the optional crew extra")
 class CrewTests(unittest.TestCase):
+    @unittest.skipUnless(
+        all(find_spec(module) for module in ("langgraph", "langchain_core", "statsmodels")),
+        "The CrewAI graph test also requires the research extra",
+    )
     def test_governed_graph_and_read_only_report_use_all_roles(self):
         calls = []
 

@@ -2,10 +2,14 @@
 
 import csv
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from research.pair_discovery import join_daily_history as history
 

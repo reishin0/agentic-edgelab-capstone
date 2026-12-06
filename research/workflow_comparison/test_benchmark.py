@@ -3,6 +3,7 @@
 """Regression checks for paired cases, blinding, and qualification mechanics."""
 
 from collections import Counter
+from importlib.util import find_spec
 import unittest
 
 from edgelab.providers import LMStudio, ProviderError, ROLES
@@ -21,6 +22,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len({case["family"] for case in smoke}), 4)
         self.assertTrue(all(case in cases for case in smoke))
 
+    @unittest.skipUnless(find_spec("statsmodels"), "Benchmark evaluation requires the optional statsmodels dependency")
     def test_model_prompt_omits_identity_and_gold_and_offer_is_balanced(self):
         case = next(case for case in benchmark.fixtures(False) if case["flaw"] == "no_flaw")
         evaluation = benchmark.evaluate_case(case)

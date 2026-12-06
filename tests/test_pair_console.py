@@ -153,7 +153,10 @@ class PairConsoleTests(unittest.TestCase):
             sleep(0.03)
         self.fail(f"Expected {expected}, last job state: {self.console.status(job_id)['state']}")
 
-    @unittest.skipUnless(find_spec("langgraph") and find_spec("statsmodels"), "optional research dependencies absent")
+    @unittest.skipUnless(
+        all(find_spec(module) for module in ("langgraph", "langchain_core", "langsmith", "statsmodels")),
+        "Full pair console workflow tests require the research extra",
+    )
     def test_verified_report_is_required_before_the_console_is_complete(self):
         report_started, release_report = Event(), Event()
         run_subprocess = subprocess.run

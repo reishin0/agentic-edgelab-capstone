@@ -2,7 +2,12 @@
 
 """Regression checks for the staged EdgeLab synthetic draft gateway profile."""
 
+from importlib.util import find_spec
 from pathlib import Path
+from unittest import SkipTest
+
+if not all(find_spec(module) for module in ("httpx", "jsonschema", "pytest", "mcp_gateway", "mcp")):
+    raise SkipTest("Install the MCP Gateway and its test extra")
 
 import httpx
 import jsonschema

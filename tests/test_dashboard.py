@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -249,6 +250,10 @@ class DashboardTests(unittest.TestCase):
                 self.assertEqual(len(view["chart"]["days"]), 180)
                 self.assertNotIn("spread", view["chart"])
 
+    @unittest.skipUnless(
+        all(find_spec(module) for module in ("langgraph", "langchain_core", "langsmith", "statsmodels")),
+        "The dashboard demo requires the research extra",
+    )
     def test_demo_detects_planted_spread_level_shift(self):
         demo_runs(self.path)
         journal = Journal(self.path, read_only=True)
