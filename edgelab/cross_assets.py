@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Freeze independent FX and crypto research queues from public data."""
 
 import argparse

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from dataclasses import asdict
 
 from edgelab.contracts import fingerprint

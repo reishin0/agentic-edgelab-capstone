@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from copy import deepcopy
 import json
 from pathlib import Path

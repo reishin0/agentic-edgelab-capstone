@@ -1,13 +1,20 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Verify the bundled read-only research profile through real MCP clients."""
 
 import asyncio
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
 import secrets
 import subprocess
 import sys
+from unittest import SkipTest
+
+if not all(find_spec(module) for module in ("httpx", "mcp", "pytest", "yaml", "mcp_gateway")):
+    raise SkipTest("Install the MCP Gateway and its test extra")
 
 import httpx
 from mcp import ClientSession

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Bounded loopback console for the existing, approval-gated pair research CLI."""
 
 from copy import deepcopy

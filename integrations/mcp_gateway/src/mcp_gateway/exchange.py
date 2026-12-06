@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """RFC 8693 adapter for an administrator-configured identity provider.
 
 No login UI, account linking, consent automation, or refresh-token storage.

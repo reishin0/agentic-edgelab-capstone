@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Synthetic coverage of the manifest-bound holdout authorization boundary."""
 
 from dataclasses import replace

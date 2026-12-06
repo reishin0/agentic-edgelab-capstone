@@ -1,4 +1,11 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from copy import deepcopy
+from importlib.util import find_spec
+from unittest import SkipTest
+
+if not all(find_spec(module) for module in ("mcp", "pytest", "pydantic", "mcp_gateway", "prometheus_client")):
+    raise SkipTest("Install the MCP Gateway and its test extra")
 
 from mcp import types
 import pytest

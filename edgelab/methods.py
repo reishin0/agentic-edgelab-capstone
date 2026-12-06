@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Versioned public-method notes and the Checkpoint 3.1 retrieval pipeline."""
 
 from collections import Counter

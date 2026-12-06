@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Synthetic execution and holdout-fence regression checks."""
 
 from dataclasses import replace

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import csv
 from io import StringIO
 from pathlib import Path

@@ -247,7 +247,7 @@ the optional interface::
 The host may bind --run-id RUN_UUID to expose that run's planning trace.
 The interface cannot approve or execute an experiment.
 
-The `bundled mcp_gateway integration <integrations/mcp_gateway/README.md>`_
+The `bundled mcp_gateway integration <../integrations/mcp_gateway/README.md>`_
 runs as a separate authenticated loopback process. Its report profile reads
 pinned synthetic studies. Its draft profile binds operator approval to the
 exact save operation and reconciles uncertain saves against backend receipts
@@ -289,7 +289,7 @@ Optional CrewAI role tasks and LCEL method retrieval are covered by
 DEPLOYMENT.rst. Broader LangChain tool adapters, multi-user identity, native graph
 checkpoints, holdout authorization and evaluation, broader statistical methods,
 and end-to-end matched-budget comparisons remain future work. A separate
-`matched-budget advisory comparison <research/workflow_comparison/REPORT.md>`_
+`matched-budget advisory comparison <../research/workflow_comparison/REPORT.md>`_
 completed 24 paired synthetic cases. Cloud provider use is opt-in. The
 controller runs statistical tools in-process. MCP exposes a descriptive tool
 catalog for inspection.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """In-memory transition guards for the first synthetic vertical slice."""
 
 from dataclasses import asdict

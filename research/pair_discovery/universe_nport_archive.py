@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Import the exact IWB accession from a local SEC 2023 Q4 N-PORT ZIP."""
 
 import argparse

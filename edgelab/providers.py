@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Opt-in provider adapters. No endpoint is contacted at import or construction."""
 
 from collections.abc import Callable, Mapping

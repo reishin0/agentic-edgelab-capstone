@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Immutable records exchanged by the synthetic workflow."""
 
 from dataclasses import asdict, dataclass

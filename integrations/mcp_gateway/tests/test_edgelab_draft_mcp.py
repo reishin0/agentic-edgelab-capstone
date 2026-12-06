@@ -1,8 +1,11 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Exercise authenticated draft recovery through the bundled loopback services."""
 
 import asyncio
 from contextlib import contextmanager
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -11,7 +14,11 @@ import socket
 import subprocess
 import sys
 from time import monotonic, sleep
+from unittest import SkipTest
 from uuid import uuid4
+
+if not all(find_spec(module) for module in ("httpx", "mcp", "pytest", "yaml", "mcp_gateway")):
+    raise SkipTest("Install the MCP Gateway and its test extra")
 
 import httpx
 from mcp import ClientSession

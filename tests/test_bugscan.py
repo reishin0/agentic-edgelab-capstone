@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory

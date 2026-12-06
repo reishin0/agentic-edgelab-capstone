@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Read-only reporting over controller-recorded evidence."""
 
 from dataclasses import asdict

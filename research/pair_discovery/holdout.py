@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Run the frozen equity holdout through an authenticated, one-use host lease."""
 
 from collections import defaultdict

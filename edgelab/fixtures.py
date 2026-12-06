@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Synthetic inputs only. Signals are scripted, not computed statistics."""
 
 from dataclasses import dataclass

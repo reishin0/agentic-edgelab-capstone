@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Fixed, isolated successor study; writes only synthetic evidence."""
 
 from collections import Counter

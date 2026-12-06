@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Evaluate frozen economic gates from already-authorized replay evidence."""
 
 from math import isfinite

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Two-leg, development-only execution replay for the equity discovery screen.
 
 Times in the input and ledger are milliseconds since midnight New York time.

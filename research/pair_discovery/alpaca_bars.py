@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Acquire only approved development sessions of raw Alpaca SIP daily bars.
 
 The plan fixes permanent instrument IDs and certified symbol intervals. Alpaca

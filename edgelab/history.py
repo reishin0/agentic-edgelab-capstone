@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Frozen, pre-aligned daily history. Planning reads metadata, not series values."""
 
 import csv

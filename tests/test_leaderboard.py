@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import unittest
 
 from edgelab.leaderboard import rank_snapshot

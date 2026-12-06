@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from dataclasses import replace
 from importlib.util import find_spec
 import json
@@ -203,7 +205,8 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dispatch("engle_granger", {}, self.journal, RUN)
 
-    @unittest.skipUnless(find_spec("langgraph"), "optional LangGraph dependency absent")
+    @unittest.skipUnless(find_spec("langgraph") and find_spec("langchain_core"),
+                         "Optional LangGraph or langchain-core dependency absent")
     def test_langgraph_compiles_and_routes_to_milestone_review(self):
         second = "573631ed-3413-4208-842b-6ee79ec75050"
         graph = build_graph(self.service, local_notes)
@@ -217,7 +220,10 @@ class JournalTests(unittest.TestCase):
 @unittest.skipUnless(find_spec("mcp"), "optional MCP SDK absent")
 class MCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_protocol_messages_use_memory_only(self):
-        from mcp.shared.memory import create_connected_server_and_client_session
+        try:
+            from mcp.shared.memory import create_connected_server_and_client_session
+        except ImportError:
+            self.skipTest("Installed MCP SDK lacks mcp.shared.memory.create_connected_server_and_client_session")
 
         async with create_connected_server_and_client_session(build_server()) as client:
             tools = await client.list_tools()

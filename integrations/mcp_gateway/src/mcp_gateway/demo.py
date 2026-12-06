@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Two local demo services. Knowledge data persists in the project runtime folder."""
 import sqlite3
 from pathlib import Path

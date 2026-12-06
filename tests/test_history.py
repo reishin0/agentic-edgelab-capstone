@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from contextlib import redirect_stdout
 from datetime import date, timedelta
 from hashlib import sha256
@@ -105,7 +107,10 @@ class HistoryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     FrozenHistory.open(self.manifest).sample()
 
-    @unittest.skipUnless(find_spec("langgraph") and find_spec("statsmodels"), "optional research dependencies absent")
+    @unittest.skipUnless(
+        all(find_spec(module) for module in ("langgraph", "langchain_core", "langsmith", "statsmodels")),
+        "Historical CLI tests require the research extra",
+    )
     def test_historical_cli_runs_the_real_numerical_tools(self):
         def invoke(*arguments):
             with patch.object(sys, "argv", ["edgelab.capstone", *arguments]), redirect_stdout(StringIO()) as stdout:

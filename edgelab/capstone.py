@@ -1,7 +1,10 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Opt-in Checkpoints 1.1-4.1 integration entry point."""
 
 import argparse
 from dataclasses import asdict
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import sqlite3
@@ -22,17 +25,66 @@ from .stat_tools import CASES
 
 ROOT = Path(__file__).resolve().parent.parent
 JOURNAL_PATH = ROOT / "runtime" / "edgelab.sqlite"
+DEMO_JOURNAL_PATH = Path("runtime") / "demo.sqlite"
 LOCAL_PLANNER_SETTINGS = ROOT / "providers.env"
+
+
+def run_demo(journal_path: Path, case: str) -> None:
+    if case not in CASES:
+        raise ValueError("The demo can auto-approve only bundled synthetic cases")
+
+    database_path = journal_path.absolute()
+    sidecars = (database_path.with_name(database_path.name + suffix)
+                for suffix in ("-journal", "-wal", "-shm"))
+    if any(path.exists() or path.is_symlink() for path in (database_path, *sidecars)):
+        raise ValueError("The demo requires a fresh journal. Choose a new --journal path.")
+
+    for module in ("langgraph", "langchain_core", "langsmith", "statsmodels"):
+        if find_spec(module) is None:
+            raise ModuleNotFoundError(name=module)
+    from langsmith import tracing_context
+
+    database_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with database_path.open("xb"):
+            pass
+    except FileExistsError as error:
+        raise ValueError("The demo requires a fresh journal. Choose a new --journal path.") from error
+
+    run_id = str(uuid4())
+    graph = build_graph(ResearchService(Journal(database_path)), local_notes, use_model_critic=False)
+    with tracing_context(enabled=False):
+        plan = graph.invoke({"mode": "plan", "run_id": run_id, "case": case, "backend": "local"})["output"]
+        if not plan["candidates"]:
+            raise ValueError("The demo found no approvable protocol")
+        candidate = plan["candidates"][0]
+        protocol = candidate["protocol"]
+        if protocol.get("case") != case or "history" in protocol:
+            raise ValueError("The demo can auto-approve only bundled synthetic cases")
+        graph.invoke({"mode": "execute", "run_id": run_id, "digest": candidate["digest"]})
+
+    result = report_from_journal(Journal(database_path, read_only=True), run_id)
+    report_path = journal_path.with_name(f"{journal_path.stem}-{run_id}.json")
+    with report_path.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
+
+    report = result["report"]
+    evidence_refs = ", ".join(report["evidence_refs"]) or "none"
+    print(f"Run ID: {run_id}\nVerdict: {report['verdict']}\nReason: {report['reason']}\n"
+          f"Evidence refs: {evidence_refs}\nJSON: {report_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--journal", type=Path, default=JOURNAL_PATH,
-                        help="Use a separate EdgeLab journal for an isolated deployment")
+    parser.add_argument("--journal", type=Path,
+                        help="Use a separate EdgeLab journal (demo default: runtime/demo.sqlite)")
     parser.add_argument("--settings-file", type=Path,
                         help="Choose a private provider configuration file")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("corpus", help="Show the eight public notes and the exact review digest")
+    demo = commands.add_parser("demo", help="Run and auto-approve a bundled synthetic case offline")
+    demo.add_argument("--case", choices=CASES, default="shared-trend", help="Bundled fixture (default: shared-trend)")
+    demo.add_argument("--no-model", action="store_true", help="The demo always runs without model advice")
     seed = commands.add_parser("seed-pinecone", help="Upsert the reviewed public corpus into an existing index")
     seed.add_argument("--approve-corpus", required=True)
     seed.add_argument("--allow-provider-io", action="store_true")
@@ -61,8 +113,14 @@ def main() -> None:
             entry.add_argument("--crewai", action="store_true", help="Add advisory report presentation metadata")
             entry.add_argument("--allow-provider-io", action="store_true")
     args = parser.parse_args()
+    journal_path = args.journal or (DEMO_JOURNAL_PATH if args.command == "demo" else JOURNAL_PATH)
     settings_path = args.settings_file or ROOT / ".env"
     try:
+        if args.command == "demo":
+            if args.settings_file is not None:
+                parser.error("The synthetic demo does not accept provider settings")
+            run_demo(journal_path, args.case)
+            return
         if args.command == "corpus":
             result = {"namespace": NAMESPACE, "sha256": CORPUS_SHA256, "notes": [asdict(note) for note in CORPUS]}
         elif args.command == "seed-pinecone":
@@ -72,10 +130,10 @@ def main() -> None:
             pinecone = PineconeMethods(settings.get("PINECONE_INDEX_HOST", ""), settings.get("PINECONE_API_KEY", ""))
             result = {"namespace": NAMESPACE, "upserted": pinecone.seed(args.approve_corpus)}
         else:
-            if args.command != "plan" and not args.journal.is_file():
+            if args.command != "plan" and not journal_path.is_file():
                 parser.error("No EdgeLab run journal exists")
             if args.command in ("show", "report", "escalation"):
-                journal = Journal(args.journal, read_only=True)
+                journal = Journal(journal_path, read_only=True)
                 result = (report_from_journal(journal, args.run) if args.command != "show" else
                           {"run_id": args.run, "events": journal.events(args.run)})
                 if args.command == "escalation":
@@ -141,7 +199,7 @@ def main() -> None:
                 else:
                     state = {"mode": "execute", "run_id": args.run, "digest": args.approve}
                 history = FrozenHistory.open(args.history_manifest) if args.history_manifest else None
-                service = ResearchService(Journal(args.journal), history=history)
+                service = ResearchService(Journal(journal_path), history=history)
                 graph = build_graph(service, retrieve, model, use_model_critic=use_model_critic,
                                     adviser_provider=adviser_provider)
                 from langsmith import tracing_context
@@ -149,6 +207,8 @@ def main() -> None:
                 with tracing_context(enabled=False):
                     result = graph.invoke(state)["output"]
     except ModuleNotFoundError as error:
+        if args.command == "demo" and error.name in {"langgraph", "langchain_core", "langsmith", "statsmodels"}:
+            parser.exit(2, 'The demo needs the research extra. Install it with: python -m pip install -e ".[research]"\n')
         if error.name == "langgraph":
             parser.exit(2, "LangGraph is not installed; install the research extra in an isolated environment.\n")
         raise

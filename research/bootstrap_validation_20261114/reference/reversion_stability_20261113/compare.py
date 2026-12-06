@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Paired, broker-free formation simulation; nothing is deployed."""
 
 from collections import Counter

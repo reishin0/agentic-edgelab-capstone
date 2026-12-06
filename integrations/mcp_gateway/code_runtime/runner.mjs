@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Reishin. All rights reserved.
+
 // Trusted host shim. User source is evaluated only by QuickJS compiled to WebAssembly.
 import readline from "node:readline";
 import { getQuickJS } from "quickjs-emscripten";

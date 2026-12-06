@@ -1,5 +1,8 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 import csv
 from hashlib import sha256
+from importlib.util import find_spec
 from io import StringIO
 import json
 from pathlib import Path
@@ -7,6 +10,9 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from research.pair_discovery import screen, universe_ingest as importer
 

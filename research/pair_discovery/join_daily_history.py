@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Join sealed raw SIP bars with independently reconciled corporate actions."""
 
 import argparse

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,6 +13,10 @@ from edgelab.reporting import report_from_journal
 from test_history import make_export
 
 
+@unittest.skipUnless(
+    all(find_spec(module) for module in ("langgraph", "langchain_core", "langsmith", "statsmodels")),
+    "Batch workflow tests require the research extra",
+)
 class BatchTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))

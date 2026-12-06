@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Native JSON REST capabilities derived from a locally reviewed OpenAPI document.
 
 This deliberately supports a bounded OpenAPI 3.0/3.1 subset. No remote refs,

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Paired, arm-blind benchmark of EdgeLab's synthetic research advisory workflow."""
 
 import argparse

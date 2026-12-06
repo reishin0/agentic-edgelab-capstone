@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """The single LangGraph controller for the integration path."""
 
 from collections.abc import Callable

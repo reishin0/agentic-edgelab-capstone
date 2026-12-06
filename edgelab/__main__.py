@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Run a short synthetic example without starting any service."""
 
 import argparse

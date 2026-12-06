@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Deterministic, in-sample-only tools for the synthetic checkpoint exercise."""
 
 from dataclasses import asdict, dataclass

@@ -1,4 +1,6 @@
-"""Run the frozen BIC study in SIMULATION_PLAN.rst; no holdout is generated."""
+# Copyright (c) 2026 Reishin. All rights reserved.
+
+"""Run the frozen BIC study in docs/SIMULATION_PLAN.rst; no holdout is generated."""
 
 from collections import Counter
 import csv
@@ -81,7 +83,7 @@ def trial(case, seed):
 
 def main(output):
     summary = {"runtime": numerical_runtime(), "trials_per_scenario": N, "lag_policy": "BIC",
-               "plan_sha256": sha256((Path(__file__).parents[1] / "SIMULATION_PLAN.rst").read_bytes()).hexdigest(),
+               "plan_sha256": sha256((Path(__file__).parents[1] / "docs" / "SIMULATION_PLAN.rst").read_bytes()).hexdigest(),
                "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
                "holdout": "locked; no holdout generated", "scenarios": {}}
     with (output / "trials.csv").open("x", encoding="ascii", newline="") as out:

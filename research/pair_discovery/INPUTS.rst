@@ -55,7 +55,7 @@ Holm adjustment, rolling diagnostics, and conditional execution ledgers and
 development shortlist. The development report cannot promote a tradable pair.
 
 The `NYSE published calendar <https://ir.theice.com/press/news-details/2022/NYSE-Group-Announces-2023-2024-and-2025-Holiday-and-Early-Closings-Calendar/default.aspx>`_
-and the `January 9 closure <https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx>`_
+and the `January 9 closure <https://beta.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf>`_
 are the development session references.
 
 Holdout preparation

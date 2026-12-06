@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Use only deterministic fixture keys and synthetic sealed payloads."""
 
 from base64 import b64encode
@@ -207,6 +209,8 @@ class LocalHostTests(unittest.TestCase):
 
 @unittest.skipUnless(find_spec("cryptography"), "The signed holdout host tests require cryptography")
 class SignedEndToEnd(unittest.TestCase):
+    @unittest.skipUnless(find_spec("numpy") and find_spec("statsmodels"),
+                         "The signed numerical holdout fixture also requires the research extra")
     def test_signed_real_runner_scores_synthetic_sealed_holdout(self):
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 

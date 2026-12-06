@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Discover adviser choices and run one explicit, synthetic compatibility probe."""
 
 from collections.abc import Callable, Mapping

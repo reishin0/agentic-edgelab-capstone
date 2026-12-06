@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Task-owned SDK connections: context-manager entry/exit stay in the same task.
 
 Each actor connects lazily, serializes operations, and never replays a failed call.

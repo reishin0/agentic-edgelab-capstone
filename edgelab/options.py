@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Fetch one bounded page of Alpaca options snapshots per underlying."""
 
 import argparse

@@ -1,6 +1,9 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Checkpoint 5.1 acceptance cases. Every subcase must pass."""
 
 from copy import deepcopy
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -17,6 +20,8 @@ from edgelab.research import ResearchService
 from observation_fixtures import RUNTIME, bound, roots
 
 
+@unittest.skipUnless(find_spec("langgraph") and find_spec("langchain_core"),
+                     "Workflow acceptance tests require LangGraph and langchain-core")
 class ContractAcceptance(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()

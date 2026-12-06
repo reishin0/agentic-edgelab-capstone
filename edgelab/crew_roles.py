@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Optional CrewAI role tasks; never a controller, tool runner, or evidence store."""
 
 from dataclasses import dataclass

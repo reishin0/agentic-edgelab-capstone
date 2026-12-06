@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Plan and execute a bounded batch of explicitly approved EdgeLab runs."""
 
 import argparse

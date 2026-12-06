@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Transactional, non-replaying call ledger adapted from MCP Gateway."""
 
 from collections.abc import Iterator

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Local durable Code Mode execution with host-owned approval and call replay."""
 import asyncio
 import hashlib

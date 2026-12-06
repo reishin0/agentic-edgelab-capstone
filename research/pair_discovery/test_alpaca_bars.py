@@ -1,9 +1,15 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
+from importlib.util import find_spec
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
+
+if not find_spec("numpy"):
+    raise unittest.SkipTest("This discovery test module requires the optional NumPy dependency")
 
 from edgelab.providers import ProviderError
 from research.pair_discovery import alpaca_bars

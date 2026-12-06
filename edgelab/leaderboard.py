@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Validate and rank a local, evidence-only pair screening snapshot."""
 
 from math import isfinite

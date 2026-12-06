@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Reishin. All rights reserved.
+
 "use strict";
 
 const $ = id => document.getElementById(id);

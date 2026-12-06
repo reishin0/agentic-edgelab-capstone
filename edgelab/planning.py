@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Outcome-blind bounded beam search over allowlisted protocol decisions."""
 
 from collections.abc import Mapping

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Run and verify the frozen EdgeLab synthetic confirmation study."""
 
 import argparse
