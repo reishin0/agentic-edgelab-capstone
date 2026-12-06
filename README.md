@@ -141,6 +141,8 @@ Start the isolated dashboard with `python -B -m edgelab.dashboard --demo` and op
 
 ![EdgeLab Evidence view showing synthetic series, the fitted spread, and statistical diagnostics](docs/img/dashboard.png)
 
+Shared Trend was the only demo case to advance. It used 180 synthetic in-sample observations, with the holdout untested.
+
 Run the core, discovery, and workflow-comparison suites from the repository root. [Test dependencies and telemetry settings](docs/DEPLOYMENT.rst)
 
 ```sh
