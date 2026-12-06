@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """A common capability boundary for MCP and native HTTP services."""
 from typing import Protocol
 

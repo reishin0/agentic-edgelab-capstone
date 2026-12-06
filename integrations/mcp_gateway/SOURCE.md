@@ -1,18 +1,26 @@
-# MCP Gateway source
+# MCP Gateway provenance
 
-The bundled gateway traces to commit `edaf21b` (Add durable workflows with approval and restart-safe resume). The
-November 23, 2026 EdgeLab draft candidate supplied the Python package and the
-draft profile. Its changes to `code_mode.py`, `config.py`, `durable.py`, and
-`gateway.py` bind draft saves to exact operator approval and require a
-matching backend receipt to reconcile an uncertain save. The report profile
-came from the read-only EdgeLab qualification against the same gateway.
+Reishin owns **Advanced MCP**, the original gateway implementation from which
+this integration was adapted. The upstream Git commit is
+`edaf21bafcc3178460408867a16d625e164cb711` (`edaf21b`, “Add durable workflows
+with approval and restart-safe resume”). The upstream checkout has no configured
+remote or verified public repository URL. The publicly viewable copy is in the
+[Agentic EdgeLab capstone repository](https://github.com/reishin0/agentic-edgelab-capstone/tree/main/integrations/mcp_gateway).
 
-This integration verifies receipt schemas, request bindings, and checksums
-for the EdgeLab save/receipt pair. A bound authenticated refusal records a
-terminal `not_saved` operation. A write with an unverified outcome requires
-the canonical backend receipt before resumption.
+The pinned upstream commit contains no published license terms. Reishin
+publishes this bundled copy under the [proprietary project license](LICENSE).
+The gateway was inspired by a Spotify engineering talk about MCP infrastructure.
+The implementation is original. Installed dependencies retain their own licenses.
 
-The bundled gateway requires an explicit profile path. Install the project
-in editable mode so durable workflows can bind the checkout's Python source,
-QuickJS runner, and dependency lockfiles. The two supplied profiles listen on
-loopback and take credentials from the operator's environment.
+| File | EdgeLab changes |
+| --- | --- |
+| [`code_mode.py`](src/mcp_gateway/code_mode.py) | Forwards the durable approval flag to the gateway and uses the bundled QuickJS runtime setup. |
+| [`config.py`](src/mcp_gateway/config.py) | Requires a durable-only write to map to a declared read-only receipt tool. |
+| [`durable.py`](src/mcp_gateway/durable.py) | Verifies the canonical backend receipt before reconciling an uncertain save and records a verified refusal as `not_saved`. |
+| [`gateway.py`](src/mcp_gateway/gateway.py) | Enforces exact durable approval, validates structured receipts, and distinguishes a verified backend refusal from an uncertain save. |
+
+The report profile serves approved synthetic evidence through read-only tools.
+The draft profile can save a synthetic draft after authenticated approval. Both
+profiles listen on loopback and take credentials from the operator's
+environment. Install the gateway in editable mode and pass the desired profile
+path so durable workflows can bind the source, QuickJS runner, and lockfiles.

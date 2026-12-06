@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse

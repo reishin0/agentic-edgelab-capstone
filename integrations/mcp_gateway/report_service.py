@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Serve explicitly pinned synthetic EdgeLab evidence over loopback HTTP."""
 
 import argparse

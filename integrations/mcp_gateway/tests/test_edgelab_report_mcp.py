@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Verify the bundled read-only research profile through real MCP clients."""
 
 import asyncio

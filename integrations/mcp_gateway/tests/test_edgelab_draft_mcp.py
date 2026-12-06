@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Exercise authenticated draft recovery through the bundled loopback services."""
 
 import asyncio

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Plain REST demonstration service: intentionally no MCP dependency or route."""
 import hmac
 import os

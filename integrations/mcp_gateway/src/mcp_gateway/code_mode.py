@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Reishin. All rights reserved.
+
 """Search/execute interface with a process-owned QuickJS WebAssembly guest.
 
 The guest sees JSON and a capability RPC, never Python functions or credentials.
