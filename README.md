@@ -15,7 +15,7 @@
 
 </div>
 
-> The terminal recording is pending. See the [sample output](#sample-output) or render it with the [VHS tape](docs/img/demo.tape).
+![Synthetic CLI demo showing the continue verdict, evidence references, and JSON report path](docs/img/demo.gif)
 
 ## Why EdgeLab
 
@@ -139,7 +139,7 @@ The bundled MCP Gateway serves approved synthetic reports and supports authentic
 
 Start the isolated dashboard with `python -B -m edgelab.dashboard --demo` and open the printed loopback URL. Select a saved run to see each role's recorded decisions on **Overview** and its approved series and statistical results on **Evidence**. The optional Cointegration Test console prepares a selected pair in a dedicated journal and requires exact protocol approval. [Cointegration Test console](docs/INTEGRATION.rst#cointegration-test-console)
 
-![Placeholder for the demo dashboard screenshot](docs/img/dashboard.png)
+![EdgeLab Evidence view showing synthetic series, the fitted spread, and statistical diagnostics](docs/img/dashboard.png)
 
 Run the core, discovery, and workflow-comparison suites from the repository root. [Test dependencies and telemetry settings](docs/DEPLOYMENT.rst)
 
